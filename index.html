@@ -4,20 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>ポケットコロシアム</title>
-  <script type="module" crossorigin src="./assets/index-04FkgA9E.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BLTW4BP4.css">
+  <script type="module" crossorigin src="./assets/index-psc54HZj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DRKkySTl.css">
 </head>
 <body>
   <div id="app">
     <header>
       <h1>ポケットコロシアム</h1>
-      <p class="subtitle">てのひらサイズのメカドールを、組んで、鍛えて、戦わせる。</p>
+      <p class="subtitle">てのひらサイズの戦闘機体を、組んで、調整し、戦わせる。</p>
     </header>
 
     <div id="statusbar">
       <span id="st-level"></span>
       <span id="st-coins">🪙 0</span>
-      <span id="st-bond">💗 絆 0</span>
       <span id="st-rank">🏅 ブロンズ</span>
       <button id="btn-mute" type="button" aria-label="効果音の切り替え">🔊</button>
     </div>
@@ -31,18 +30,12 @@
     <section id="tab-home" class="panel">
       <div class="stage-wrap">
         <canvas id="preview"></canvas>
-        <p id="speech" class="speech">「……」</p>
-        <p class="hint">ドラッグで回転。機体をタップすると話す</p>
+        <p id="speech" class="machine-status" role="status">起動中</p>
+        <p class="hint">ドラッグで回転</p>
       </div>
       <p id="personality-desc" class="desc"></p>
       <div id="stats-view" class="stats"></div>
 
-      <h3>ふれあい</h3>
-      <div class="row">
-        <button id="btn-pet">なでる</button>
-        <button id="btn-talk">話しかける</button>
-      </div>
-      <p id="talk-line" class="result"></p>
       <h3>性能</h3>
       <div id="grow-stats" class="stats"></div>
 
@@ -145,7 +138,7 @@
       <div id="battle-hp"></div>
       <div id="gambit-live" class="hidden" aria-label="ガンビットの発動状況"></div>
       <p id="battle-meta" class="desc"></p>
-      <p id="rival-info" class="desc">「バトル開始」でライバルが現れます。バトルはフルオート。相棒の判断を応援しよう。</p>
+      <p id="rival-info" class="desc">戦闘待機中。開始後は自律戦闘。</p>
       <div class="battle-actions">
         <div class="cta-wrap"><button id="btn-battle" class="primary">バトル開始</button></div>
         <button id="btn-review" class="hidden">振り返り</button>
@@ -168,13 +161,10 @@
         </div>
         <ul id="review-timeline" class="review-timeline"></ul>
       </div>
-      <!-- 判断ログの開閉トグル。#battle-log は全画面時の fixed 表示と #battle-result ~ #battle-log の兄弟セレクタを保つため details の外(直後の兄弟)に置く -->
       <details class="log-fold"><summary>判断ログ</summary></details>
       <ul id="battle-log"></ul>
     </section>
   </div>
-  <!-- ガンビット編集のボトムシート(第25弾)。#app の外に置く：.gambit-panel の filter を fixed の基準にしない／
-       全画面バトルの fixed 要素の祖先にもならない(安全制約 §7.1) -->
   <div id="gambit-sheet" class="gsheet" aria-hidden="true">
     <div class="gsheet-backdrop"></div>
     <div class="gsheet-panel" role="dialog" aria-modal="true" aria-labelledby="gambit-sheet-title">
