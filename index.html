@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>ポケットコロシアム</title>
-  <script type="module" crossorigin src="./assets/index-psc54HZj.js"></script>
+  <script type="module" crossorigin src="./assets/index-DXeRlSu0.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DRKkySTl.css">
 </head>
 <body>
@@ -161,10 +161,13 @@
         </div>
         <ul id="review-timeline" class="review-timeline"></ul>
       </div>
+      <!-- 判断ログの開閉トグル。#battle-log は全画面時の fixed 表示と #battle-result ~ #battle-log の兄弟セレクタを保つため details の外(直後の兄弟)に置く -->
       <details class="log-fold"><summary>判断ログ</summary></details>
       <ul id="battle-log"></ul>
     </section>
   </div>
+  <!-- ガンビット編集のボトムシート(第25弾)。#app の外に置く：.gambit-panel の filter を fixed の基準にしない／
+       全画面バトルの fixed 要素の祖先にもならない(安全制約 §7.1) -->
   <div id="gambit-sheet" class="gsheet" aria-hidden="true">
     <div class="gsheet-backdrop"></div>
     <div class="gsheet-panel" role="dialog" aria-modal="true" aria-labelledby="gambit-sheet-title">
